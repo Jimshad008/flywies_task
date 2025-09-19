@@ -1,0 +1,305 @@
+import 'package:ecommerce_seller/presentation/on_boarding_section/create_account/create_account_screen2.dart';
+import 'package:ecommerce_seller/presentation/on_boarding_section/reset_password/update_password_screen.dart';
+import 'package:ecommerce_seller/presentation/widgets/button_widgets.dart';
+import 'package:ecommerce_seller/utilz/colors.dart';
+import 'package:ecommerce_seller/utilz/sized_box.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:pinput/pinput.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
+
+import '../../../service/api-service.dart';
+
+class OtpScreen2 extends StatefulWidget {
+  final String mobileNumber;
+  final String id;
+  final String otp;
+  OtpScreen2({super.key,required this.mobileNumber,required this.id,required this.otp});
+
+  @override
+  State<OtpScreen2> createState() => _OtpScreen2State();
+}
+
+class _OtpScreen2State extends State<OtpScreen2> {
+  final TextEditingController pinController=TextEditingController();
+
+  final ApiService _apiService = ApiService();
+
+// final bool isReset;
+  final focusNode = FocusNode();
+
+  void _otpVerify(BuildContext context) {
+
+    _apiService.verifyOtp(widget.mobileNumber,pinController.text.trim(), context,false,widget.id);
+  }
+@override
+  void initState() {
+    Future.delayed(Duration(seconds: 3)).then((value) {
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => AlertDialog(
+          title: Text('Your OTP!',style: TextStyle(fontWeight: FontWeight.bold),),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          content: Container(
+            width: MediaQuery.of(context).size.width*0.2,
+            child:Text(widget.otp,style: TextStyle(color: Colors.black,fontWeight: FontWeight.bold,fontSize: 25),),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Get.back();
+              },
+              style: ButtonStyle(
+                  backgroundColor: MaterialStateProperty.all(Colors.white)),
+              child: Text(
+                "OK",
+                style: TextStyle(color: Colors.black),
+              ),
+            ),
+          ],
+        ),
+      );
+    });
+
+    super.initState();
+  }
+  final defaultPinTheme = PinTheme(
+    width: 46,
+    height: 46,
+    textStyle: const TextStyle(
+      fontSize: 22,
+      color: Color.fromRGBO(30, 60, 87, 1),
+    ),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(19),
+      border: Border.all(color: grey),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 10),
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                SizedBox(
+                  height: Adaptive.h(5),
+                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Back',
+                      style: GoogleFonts.poppins(
+                          fontSize: 14.px, color: buttonColor),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 5.h,
+                ),
+                Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      "OTP Verification",
+                      style: GoogleFonts.roboto(
+                          fontSize: 30.px, fontWeight: FontWeight.w500),
+                    )),
+                SizedBox(
+                  height: 3.h,
+                ),
+
+                RichText(
+                    text: TextSpan(children: [
+                  TextSpan(
+                    text: 'A 4 digit OTP code has been sent to ',
+                    style: GoogleFonts.roboto(
+                        fontSize: 14.px,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.black),
+                  ),
+                  TextSpan(
+                    text: '+91 ${widget.mobileNumber} \n',
+                    style: GoogleFonts.roboto(
+                        fontSize: 14.px,
+                        fontWeight: FontWeight.w400,
+                        color: buttonColor),
+                  ),
+                  TextSpan(
+                    text: 'enter the code to continue. ',
+                    style: GoogleFonts.roboto(
+                        fontSize: 14.px,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.black),
+                  )
+                ])),
+                //  sizedBoxHeight20,
+                SizedBox(
+                  height: Adaptive.h(5),
+                ),
+
+                Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Verification Code',
+                      style: GoogleFonts.poppins(
+                          fontSize: 14.px, fontWeight: FontWeight.w400),
+                    )),
+                sizedBoxHeight20,
+                pinPutFunction(),
+                SizedBox(
+                  height: Adaptive.h(1),
+                ),
+
+                Row(
+                  children: [
+                    Text(
+                      'Trying to auto-fill OTP 00:10',
+                      style: GoogleFonts.poppins(
+                          fontSize: 13.px,
+                          fontWeight: FontWeight.w400,
+                          color: const Color(0xff9E9E9E)),
+                    ),
+                    const Spacer(),
+                     InkWell(
+                       onTap: () {
+                         showDialog(
+                           context: context,
+                           barrierDismissible: false,
+                           builder: (context) => AlertDialog(
+                             title: Text('Your OTP!',style: TextStyle(fontWeight: FontWeight.bold),),
+                             shape: RoundedRectangleBorder(
+                               borderRadius: BorderRadius.circular(10),
+                             ),
+                             content: Container(
+                               width: MediaQuery.of(context).size.width*0.2,
+                               child:Text(widget.otp,style: TextStyle(color: Colors.black,fontWeight: FontWeight.bold,fontSize: 25),),
+                             ),
+                             actions: [
+                               TextButton(
+                                 onPressed: () {
+                                   Get.back();
+                                 },
+                                 style: ButtonStyle(
+                                     backgroundColor: MaterialStateProperty.all(Colors.white)),
+                                 child: Text(
+                                   "OK",
+                                   style: TextStyle(color: Colors.black),
+                                 ),
+                               ),
+                             ],
+                           ),
+                         );
+                       },
+                       child: Text(
+                        'Re-Send Code',
+                        style: GoogleFonts.poppins(
+                            fontSize: 14.px,
+                            fontWeight: FontWeight.w400,
+                            color: buttonColor,
+                            decoration: TextDecoration.underline,
+                            decorationColor: buttonColor
+                            ),
+                    ),
+                     ),
+                  ],
+                ),
+                SizedBox(
+                  height: Adaptive.h(6),
+                ),
+                InkWell(
+                    onTap: () {
+                      //  Get.to(()=>BottomNavigation());
+                     _otpVerify(context);
+                        // Get.to(()=>CreateAccountScreen2());
+                        //
+                    },
+                    child: ButtonWidget(
+                        backgroundColor: buttonColor,
+                        title: 'Continue',
+                        textColor: Colors.white,
+                        heights: Adaptive.h(6),
+                        )),
+                SizedBox(
+                  height: Adaptive.h(3),
+                ),
+
+
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Directionality pinPutFunction() {
+    return Directionality(
+      // Specify direction if desired
+      textDirection: TextDirection.ltr,
+      child: Pinput(
+        length: 6,
+
+        controller: pinController,
+        focusNode: focusNode,
+        androidSmsAutofillMethod: AndroidSmsAutofillMethod.smsUserConsentApi,
+        listenForMultipleSmsOnAndroid: true,
+        defaultPinTheme: defaultPinTheme.copyWith(
+            decoration: BoxDecoration(
+          color: Color(0xffF2F2F2),
+          borderRadius: BorderRadius.circular(5), // Adjust the radius as needed
+          border: Border.all(color: Colors.grey),
+        )),
+
+        separatorBuilder: (index) => SizedBox(width: 2.w),
+
+        // onClipboardFound: (value) {
+        //   debugPrint('onClipboardFound: $value');
+        //   pinController.setText(value);
+        // },
+        hapticFeedbackType: HapticFeedbackType.lightImpact,
+        onCompleted: (pin) {
+          debugPrint('onCompleted: $pin');
+        },
+        onChanged: (value) {
+          debugPrint('onChanged: $value');
+        },
+        cursor: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Container(
+              margin: const EdgeInsets.only(bottom: 9),
+              width: Adaptive.w(30),
+              height: 1,
+              color: focusedBorderColor,
+            ),
+          ],
+        ),
+        focusedPinTheme: defaultPinTheme.copyWith(
+          decoration: defaultPinTheme.decoration!.copyWith(
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: focusedBorderColor),
+          ),
+        ),
+        submittedPinTheme: defaultPinTheme.copyWith(
+          decoration: defaultPinTheme.decoration!.copyWith(
+            color: fillColor,
+            borderRadius: BorderRadius.circular(19),
+            border: Border.all(color: focusedBorderColor),
+          ),
+        ),
+        errorPinTheme: defaultPinTheme.copyBorderWith(
+          border: Border.all(color: Colors.redAccent),
+        ),
+      ),
+    );
+  }
+}
